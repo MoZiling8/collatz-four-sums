@@ -1,0 +1,13 @@
+least positive starting values (0..16): [1, 3, 19, 163, 472, 11456, 49624, 51392, 1034432, 2981888, 5108312, 5108312, 1043169280, 1828129427, 40805171200, 92277478912, 1430425120768]
+direct control starts: 65536
+B_5 collision after adjoining zero: 3+3+3+3+3 = 5+5+5+0+0
+inverse bins including 0: 1677
+visits by unused capacity (0..7): [1, 224591, 481134, 614006, 18065, 562, 33, 1]
+max visited span, ratio probes, max accepted gap: 157 50369439 110
+possible stopping nodes: 5
+span 1 abs(B) 1/8 must be <= 1/20 path ((1, 0, 0), (-1, 1, 0))
+span 2 abs(B) 1/64 must be <= 43/3452 path ((1, 0, 0), (-2, 1, 0), (-1, 1, 0))
+span 3 abs(B) 1/512 must be <= 1417/801728 path ((1, 0, 0), (-3, 1, 0), (-3, 1, 0), (-1, 1, 0))
+span 3 abs(B) 1/512 must be <= 1417/801728 path ((2, 0, 0), (-1, 1, 0), (-3, 1, 1), (-1, 1, 0))
+span 3 abs(B) 1/512 must be <= 1417/801728 path ((2, 0, 0), (-1, 1, 0), (-2, 1, 0), (-1, 1, 1))
+PASS: no collision of at most four terms per side

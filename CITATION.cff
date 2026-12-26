@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite the paper for the theorem. When reporting a computation, also cite the verification package. See references.bib."
+type: software
+title: "Verification package for Uniqueness of four-term sums along restricted Collatz valleys"
+authors:
+  - family-names: Anonymous
+version: "1.0.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/MoZiling8/collatz-four-sums"
+url: "https://github.com/MoZiling8/collatz-four-sums/releases/tag/v1.0.0"
+keywords:
+  - Collatz map
+  - Syracuse map
+  - additive number theory
+  - generalized Sidon sets
+  - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Anonymous
+  title: "Uniqueness of four-term sums along restricted Collatz valleys"
+  version: "1.0.0"
+  year: 2026
+  url: "https://github.com/MoZiling8/collatz-four-sums/releases/download/v1.0.0/four-sums.pdf"
+  notes: "Research preprint, version 1.0.0. Computer-assisted proof. No independent peer review."

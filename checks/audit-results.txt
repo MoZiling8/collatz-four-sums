@@ -1,0 +1,8 @@
+all 131070 affine prefixes, independent minimum inputs through length 16
+distinct pairs for spans 1..3: [182, 2244, 18768] collisions for any legal positive input: 0
+valley comparison [5863, 9895, 16699, 18787] L, S: 8 11
+All three terminal inequalities checked
+All 20300 scaled gap ratios and their order checked
+inverse bins including 0: 1677
+all filter neighborhoods independently checked: 1407003 unordered bin pairs
+PASS supplementary checks

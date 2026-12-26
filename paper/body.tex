@@ -1,0 +1,381 @@
+\section{The problem and the result}
+
+A sum of entries of a strictly increasing sequence need not reveal
+how many entries were used. We study this question for two affine
+maps whose domains impose different congruences. Starting at a
+positive integer $u_0$, allow the steps
+\begin{equation}\label{eq:maps}
+ A(u)=\frac{9u}{8}\quad (u\equiv0\pmod8),\qquad
+ B(u)=\frac{27u-1}{16}\quad (u\equiv3\pmod{16}).
+\end{equation}
+These are precisely the integrality conditions. The domains are
+disjoint, and both maps increase every admissible input. A trajectory
+may stop at any point. Arbitrarily long finite trajectories exist,
+since $8^n$ permits $n$ consecutive steps of type $A$.
+
+Recall that a set $S$ of integers is a $B_h$ set if each integer has
+at most one representation as a sum of exactly $h$ elements of $S$,
+up to permutation and with repetitions allowed
+\cite[Section~1]{Nathanson}.
+
+\begin{theorem}\label{th:main}
+For every trajectory of \eqref{eq:maps}, finite or infinite,
+$S=\{0\}\cup\{u_i\}$ is a $B_4$ set.
+\end{theorem}
+
+Equivalently, if two sums of one to four positive entries from the
+same trajectory agree, their multisets of indices agree. Indeed,
+one may pad each side with zeros, and strict increase distinguishes
+the indices. Thus for $n$ positive entries the fourfold sumset has
+size $\abs{4S}=\binom{n+4}{4}$. In particular no three distinct
+entries form an arithmetic progression.
+
+The order is sharp for this choice of $S$. The step $B(3)=5$ gives
+\[
+ 3+3+3+3+3=5+5+5+0+0.
+\]
+This example requires zero. It leaves open the corresponding question
+for five positive summands on each side.
+
+\subsection{Valleys of the odd Collatz map}
+For a positive odd integer $w$ put
+\[
+ \nu(w)=v_2(3w+1),\qquad U(w)=(3w+1)/2^{\nu(w)}.
+\]
+Here $v_2$ is the exponent of $2$ in a positive integer. Consider
+successive blocks of $U$-steps whose lists of valuations are $(1,2)$
+or $(1,1,2)$. Require every block boundary to be $3$ modulo $4$.
+We call these boundary values \emph{valleys}. Each block consists of
+one or two rises followed by a fall.
+
+\begin{corollary}\label{cor:valleys}
+The valleys from the end of the first block onwards, together with
+zero, form a $B_4$ set. The initial valley may also be included if it
+is $31$ modulo $36$.
+\end{corollary}
+\begin{proof}
+The two block maps are
+\[
+ w\longmapsto(9w+5)/8,\qquad w\longmapsto(27w+19)/16.
+\]
+Both outputs are $4$ modulo $9$. Combining this with the boundary
+condition gives $w\equiv31\pmod{36}$. Substituting $w=36u-5$ at
+both ends of a block gives \eqref{eq:maps}.
+
+If equal sums have $p$ and $q$ positive valley terms, then
+$31(p-q)\equiv0\pmod{36}$. Since $0\le p,q\le4$, this forces
+$p=q$. The translations by $-5$ cancel, and division by $36$
+reduces the equality to Theorem~\ref{th:main}.
+\end{proof}
+
+Conversely, each legal step of \eqref{eq:maps} realizes its stated
+valuation block. At the input $w=36u-5$ one has $v_2(w+1)=2$
+for $A$ and $3$ for $B$. Whenever this valuation is at least two,
+$\nu(w)=1$ and $U(w)+1=3(w+1)/2$. After one or two such steps,
+division of the next $3w+1$ by four yields the odd boundary value
+$36u'-5$ given by the block formula. The final valuation is therefore
+exactly two. The example proving sharpness for $S$ does not transfer
+under this translation, since the two sides use different numbers of
+positive terms.
+
+\subsection{Comparison with an earlier criterion}
+An AI agent manuscript \cite[Theorem~2]{Mahler} gives sufficient
+conditions for uniqueness of four-term sums from the entire sequence
+of odd states in a segment. For $L$ odd steps and total valuation $J$,
+one such condition requires a starting value above
+$4\cdot2^J((3/2)^L-1)$. Another requires an endpoint at least $4\cdot6^L$.
+Corollary~\ref{cor:valleys} imposes no extra height condition, but
+only applies to the specified subsequence.
+
+For example, the word $BBA$ gives
+\[
+\begin{array}{c|rrrr}
+ u &163&275&464&522\\
+ 36u-5 &5863&9895&16699&18787
+\end{array}
+\]
+with $L=8$ and $J=11$. The two thresholds are $201\,760$ and
+$6\,718\,464$, respectively. Neither condition holds for the whole
+segment. The corollary still applies to all four displayed valleys.
+We use neither criterion in the proof. Convergence of general
+Collatz orbits remains open.
+
+\section{A finite reduction for signed relations}\label{sec:reduction}
+
+Suppose two distinct representations give a collision. Cancel common
+terms, discard zeros and collect equal indices. After exchanging the
+two sides if necessary, we have
+\begin{equation}\label{eq:rel}
+ \sum_{j=0}^{d}e_j u_{i_j}=0,\quad
+ i_0<\cdots<i_d,\quad e_j\in\Z\setminus\{0\},\quad e_d>0.
+\end{equation}
+Write $e^+=\max(e,0)$ and $e^-=\max(-e,0)$. Each of
+$\sum e_j^+$ and $\sum e_j^-$ is at most four. In particular $d\le7$.
+For the reduction let $h$ be a positive integer bounding both sums
+and assume $9\nmid e_j$ for every $j$. This holds
+automatically when $h=4$. Any single collision has finite support,
+even on an infinite trajectory.
+
+\subsection{An approximation anchored at the last entry}
+Set $v_{i_d}=u_{i_d}$ and compute $v_i$ backwards using $8v_{i+1}/9$
+for an $A$-step and $16v_{i+1}/27$ for a $B$-step. This drops the
+additive term in the second inverse map.
+
+\begin{lemma}\label{lem:error}
+For $s=i_d-i$ and $\theta_i=u_i-v_i$ we have
+\begin{equation}\label{eq:delta}
+ 0\le\theta_i\le\delta_s:=\frac{1-(16/27)^s}{11}<\frac1{11}.
+\end{equation}
+Consequently, with $s_0=i_d-i_0$,
+\begin{equation}\label{eq:epsilon}
+ \left|\sum_{j=0}^d e_j v_{i_j}\right|\le h\delta_{s_0}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two backward error updates are $8\theta/9$ and $(16\theta+1)/27$.
+On $[0,1/11]$ the second exceeds the first by $(1-8\theta)/27$.
+Iterating the second update from zero gives $\delta_s$, proving
+\eqref{eq:delta} by induction. The two sums of errors with positive
+and negative coefficients, taken separately with absolute weights,
+both lie in $[0,h\delta_{s_0}]$. Now subtract and use \eqref{eq:rel}.
+\end{proof}
+
+\subsection{Reading the support from right to left}
+A gap of $g\ge1$ steps with $k$ occurrences of $B$ has multiplier
+\begin{equation}\label{eq:ratio}
+ R(g,k)=(9/8)^g(3/2)^k=\frac{3^{2g+k}}{2^{3g+k}},
+ \qquad 0\le k\le g.
+\end{equation}
+This is the ratio of the later $v$ to the earlier $v$, regardless of
+the order of the steps. At support index $i_j$ define the rational number
+\[
+ C_j=\frac{1}{v_{i_j}}\sum_{\ell=j}^d e_\ell v_{i_\ell}.
+\]
+Then $C_d=e_d$ and, for the gap from $i_j$ to $i_{j+1}$,
+\begin{equation}\label{eq:read}
+ C_j=e_j+R(g,k)C_{j+1}.
+\end{equation}
+Put $s=i_d-i_j$. The denominator of $C_j$ divides $2^{4s}$.
+Reduction modulo $9$ is defined because the denominator is invertible
+modulo $9$. Each $R(g,k)$ vanishes modulo $9$, so
+\begin{equation}\label{eq:nonzero}
+ C_j\equiv e_j\not\equiv0\pmod9,\qquad |C_j|\ge 2^{-4s}.
+\end{equation}
+
+Let $a(s)$ be the least positive input admitting at least $s$ steps.
+It is nondecreasing. For the computation use the lower bound
+$\alpha_s=a(\min(s,16))$ and put $D_s=11\alpha_s-1$. If the suffix
+starting at $i_j$ has used all but $p$ positive and $n$ negative
+units of the two budgets, a necessary condition is
+\begin{equation}\label{eq:budgets}
+ -\frac{8p}{9}-\frac{h}{D_s}
+ \ \le C_j\le\
+ \frac{8n}{9}+\frac{h}{D_s}.
+\end{equation}
+Indeed $v_{i_j}\ge D_s/11$, and each earlier $v$ is at most
+$8v_{i_j}/9$. Divide \eqref{eq:epsilon} by $v_{i_j}$ and bound the
+contributions of the two signs separately.
+
+\begin{proposition}\label{prop:finite}
+For fixed $h$, existence of a relation \eqref{eq:rel} with both
+budgets at most $h$ and $9\nmid e_j$ for every $j$ can be decided
+by a finite computation.
+\end{proposition}
+\begin{proof}
+Since $D_s\ge10$, \eqref{eq:budgets} implies
+$|C_j|\le (8/9+1/10)h<h$. To prepend a coefficient $e$ across
+a gap of length $g$ we need $|e+R(g,k)C_j|<h$. Thus
+\begin{equation}\label{eq:gap}
+ (9/8)^g |C_j|\le R(g,k)|C_j|<2h,\qquad
+ (9/8)^g<2h\,2^{4s}.
+\end{equation}
+This bounds the next gap at every node. There are at most $2h-1$
+extensions. Once the entire support is fixed,
+$2^{-4s_0}v_{i_0}\le |C_0|v_{i_0}\le h\delta_{s_0}$, so
+$u_{i_0}<(1+h\,2^{4s_0})/11$. One can now test each possible
+starting integer along the finite segment.
+\end{proof}
+
+For $h=4$ we avoid enumerating those starting integers. We retain
+only the gap lengths and their counts of $B$. This relaxation can
+include combinations that no integer trajectory realizes.
+
+\section{The exhaustive calculation}\label{sec:search}
+
+From now on $h=4$. The calculation below is part of the proof of
+Theorem~\ref{th:main}. Its input consists only of the maps, budgets
+and explicit table parameters. Comparisons use exact arithmetic.
+
+\subsection{The minimum input table}
+For a given finite word in $A,B$, write all pairs of nonnegative
+initial and final values as
+\[
+ (x+tM,y+tN),\qquad t=0,1,2,\ldots,\qquad 0\le x<M.
+\]
+Allowing zero simplifies the parameterization. Start the empty word
+with $(x,y,M,N)=(0,0,1,1)$. To append the step $(nu-c)/m$ on
+$u\equiv r\pmod m$, take
+\[
+ (m,r,n,c)\in\{(8,0,9,0),(16,3,27,1)\}.
+\]
+Since $N$ is odd, let $t_0$ be the least nonnegative residue of
+$(r-y)N^{-1}$ modulo $m$. The new tuple is
+\[
+ \left(x+t_0M,\frac{n(y+t_0N)-c}{m},mM,nN\right).
+\]
+Indeed the surviving parameters are precisely $t=t_0+mt'$ with
+$t'\ge0$. For each word the least positive start is $x$ if $x>0$
+and $M$ otherwise. Taking the minimum over all words of each length
+up to $16$ gives, in particular,
+\[
+\begin{gathered}
+ a(0)=1,\quad a(1)=3,\quad a(2)=19,\quad a(3)=163,\\
+ a(12)=1\,043\,169\,280,\qquad a(16)=1\,430\,425\,120\,768.
+\end{gathered}
+\]
+For longer words, replacing $a(s)$ by $a(16)$ only enlarges the
+admissible interval in \eqref{eq:budgets}.
+
+\subsection{Extensions and the gap table}
+A state $(p,n,C,s)$ records the remaining budgets, the current
+suffix value and its span. If $C<0$, reverse all signs and interchange
+$p,n$, so that $C>0$. The budgets are upper bounds. An extension
+chooses any nonzero integer $-n\le e\le p$, leaving
+$p'=p-e^+$ and $n'=n-e^-$. At the new state the suffix value is
+$C'=e+RC$ and the span is $s+g$. Since $D_{s+1}\le D_{s+g}$,
+\eqref{eq:budgets} requires
+\begin{equation}\label{eq:interval}
+ \frac{-8p'/9-4/D_{s+1}-e}{C}
+ \le R\le
+ \frac{8n'/9+4/D_{s+1}-e}{C}.
+\end{equation}
+We retest \eqref{eq:budgets} with the actual $D_{s+g}$ before recursion.
+
+The table holds all $20\,300$ pairs $(g,k)$ with $1\le g\le200$
+and $0\le k\le g$. We sort on the integer $2^{800}R(g,k)$ and take
+the closed interval in \eqref{eq:interval} by binary search, rounding
+the scaled left endpoint up and the right endpoint down. At \emph{each}
+state with unused capacity, the program requires
+\begin{equation}\label{eq:guard}
+ (9/8)^{201}C>8.
+\end{equation}
+A failed check aborts the computation. Once the check passes,
+\eqref{eq:gap} excludes all gaps beyond the table. Thus the length
+$200$ is a checked implementation choice.
+
+\subsection{A filter for the last two units}
+At a state of span $s\ge12$ put $K=2^{27}$. Since $4K<D_{12}$,
+the error in \eqref{eq:epsilon} divided by the current $v$ is less
+than $1/K$. A unit at any earlier position has relative magnitude
+$1/R(g,k)$, where $g$ is now its distance from the \emph{current}
+position. Form the set of integers
+\[
+ V=\{0\}\cup\{\floor{K/R(g,k)}:1\le g\le200,\ 0\le k\le g\}.
+\]
+The inequality $(9/8)^{201}>K$ puts every greater distance in
+bin zero. Zero also represents an unused unit.
+
+Write $t=\floor{K|C|}$. If $p+n=1$, retain the state only if
+$|t-v|\le2$ for some $v\in V$. If $p+n=2$, retain it only if $t$
+is within $3$ of $v+w$ or $|v-w|$ for some $v,w\in V$.
+To justify these tests, multiply the normalized relation by $K$.
+The resulting error is strictly less than one. Each earlier unit
+loses less than one under flooring. Taking the absolute value cannot
+increase a difference, and flooring the final magnitude costs less
+than one more. With $r$ units the integer discrepancy is therefore
+strictly less than $r+2$. The filter permits coincident positions,
+absent terms and independently chosen bins, so it cannot eliminate
+a genuine relation.
+
+\subsection{Exhaustion and stopping rule}
+Start at $(4-e,4,e,0)$ for $e=1,2,3,4$. The following procedure
+specifies the recursion. In the code the positive and negative
+budgets are \texttt{p,n}, and the exact value of $C$ is stored as
+$X/2^d$ with a nonnegative integer exponent $d$.
+\begin{enumerate}
+\item Normalize the sign. If $C D_s\le4$, record the node as a
+possible stop. Continue even after recording it if $p+n>0$.
+\item If $p+n=0$, return. Otherwise check \eqref{eq:guard}. For
+each allowed $e$ take all rows in \eqref{eq:interval}.
+\item For each row form $(p',n',C',s+g)$. Apply the filter when
+eligible and test \eqref{eq:budgets}. Recurse on each surviving state.
+\end{enumerate}
+
+A true relation starts at one of the four roots. At each stage it
+prescribes an allowed signed coefficient, a gap and the number of
+$B$-steps in that gap. Reversing signs gives a bijection on possible
+completions. The preceding bounds retain the prescribed extension.
+When the whole support has been read, \eqref{eq:epsilon} and
+$v_{i_0}\ge D_{s_0}/11$ require $|C_0|D_{s_0}\le4$. The relation
+must therefore occur among the recorded stops. This argument also
+covers unequal numbers of positive summands.
+
+For example, begin with the last coefficient $1$ and prepend $-1$
+across one $A$-step. The new value is $-1+9/8=1/8$. Since
+$D_1=32$, the stopping test holds with equality. This is why a
+strict cutoff at this stage would change the list of candidates.
+Both signs still have unused capacity.
+
+\newpage
+\section{The five remaining cases}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, continued]
+The filter has $1\,677$ bins. The search examines a total of
+$50\,369\,439$ rows across all intervals, counting repeated visits.
+The largest span visited is $157$ and the largest accepted gap
+is $110$. There are five possible stops.
+For a complete support of span $s$ we can improve the stopping
+test by retaining the exact bound from \eqref{eq:delta}. Since
+$v_{i_0}\ge a(s)-\delta_s$, \eqref{eq:epsilon} gives
+\begin{equation}\label{eq:end}
+ |C_0|\le\frac{4\delta_s}{a(s)-\delta_s}.
+\end{equation}
+The table groups all five stops by span.
+\[
+\begin{array}{cccc}
+\toprule
+ s & \text{Number of stops} & |C_0| & 4\delta_s/(a(s)-\delta_s)\\
+\midrule
+ 1 & 1 & 1/8   & 1/20\\
+ 2 & 1 & 1/64  & 43/3452\\
+ 3 & 3 & 1/512 & 1417/801728\\
+\bottomrule
+\end{array}
+\]
+In every row the third entry exceeds the fourth. This contradicts
+\eqref{eq:end} for every possible stop.
+\end{proof}
+
+\subsection{Reproducing the proof}
+From the root of the \href{https://github.com/MoZiling8/collatz-four-sums/releases/tag/v1.0.0}{versioned package},
+run the following with Python 3.10 or later.
+\begin{center}
+\texttt{python -I -B -S -X utf8 checks/verify.py}
+\end{center}
+The five paths in \texttt{checks/results.txt} use the coefficient
+signs chosen after normalizing the preceding suffix. The label
+\texttt{abs(B)} in that log denotes $|C_0|$. The program also
+enumerates all fourfold sums on the trajectories starting at
+$1,\ldots,65\,536$ as a separate control. The proof relies on the
+search over signed supports in Section~\ref{sec:search}.
+
+The supplementary program \texttt{checks/audit.py} recomputes the
+input minima by composing each word before solving its congruence.
+It also compares pairs of distinct index multisets on words of length
+one to three by solving linear equations in the initial integer,
+and checks the gap table and the filter neighborhoods.
+Both programs use only the Python standard library.
+\begin{center}
+\url{https://github.com/MoZiling8/collatz-four-sums}
+\end{center}
+
+\subsection{Human and AI contributions}
+The human researcher chose the line of inquiry, posed successive
+questions about Collatz recurrences and requested proof checks and
+a literature search. OpenAI Codex carried out most of the mathematical
+work, including the precise formulation, the reduction to finite
+search and the development of the verification programs. It ran the
+computations, searched for related work and drafted the Chinese
+and English texts. The human researcher has not independently checked
+the entire proof. The manuscript has not undergone independent peer
+review.
